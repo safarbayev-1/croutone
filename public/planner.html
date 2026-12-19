@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Croutone · Backup planner</title>
+<link rel="stylesheet" href="planner.css">
+<nav><header><a id="home" href="index.html" class="brand" style="color:inherit;text-decoration:none"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="56" viewBox="10 8 260 300" aria-hidden="true" class="cube">
+<defs>
+ <linearGradient id="gold" x2=".75" y2="1"><stop stop-color="#ffdf48"/><stop offset=".5" stop-color="#ffca13"/><stop offset="1" stop-color="#f5ba03"/></linearGradient>
+ <linearGradient id="side" x1="0" y1=".3" x2="1" y2=".65"><stop stop-color="#d99000"/><stop offset=".08" stop-color="#f5b705"/><stop offset=".62" stop-color="#ffca0b"/><stop offset="1" stop-color="#edac00"/></linearGradient>
+ <linearGradient id="face" x1="0" x2="1" y2=".65"><stop stop-color="#393837"/><stop offset=".045" stop-color="#1c1b1e"/><stop offset=".92" stop-color="#141315"/><stop offset="1" stop-color="#252326"/></linearGradient>
+ <linearGradient id="edge" x2=".2" y2="1"><stop stop-color="#ffde61"/><stop offset=".45" stop-color="#fff1a7"/><stop offset="1" stop-color="#ffe38a"/></linearGradient>
+</defs>
+<path fill="url(#gold)" d="M18 111Q17 99 26 91L108 21Q116 13 129 17L248 55Q262 59 261 75L258 197Q258 207 250 216L183 294Q175 304 163 300L30 257Q19 254 19 242Z"/>
+<path fill="url(#side)" d="M176 161Q176 152 183 145L254 68Q259 61 261 74L258 197Q258 207 250 216L183 294Q178 300 169 301Q175 300 175 290Z"/>
+<path fill="url(#face)" d="M18 110Q18 99 27 104L166 149Q176 152 175 165L174 290Q174 304 162 300L30 257Q19 254 19 242Z"/>
+<path fill="none" stroke="url(#edge)" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" d="M103 28 29 92Q21 100 32 103L168 147Q176 150 182 143L252 68Q258 61 248 57"/>
+<path fill="none" stroke="#fff4c0" stroke-opacity=".46" stroke-width="2" d="M30 106 166 150Q176 152 176 165L175 287"/>
+<path fill="#ffca14" d="M141 170V193L87 178C72 174 63 181 63 198C63 213 71 222 84 226L141 242V266L82 249C56 241 40 222 40 194C40 161 60 146 86 154Z"/>
+<path fill="#171619" transform="matrix(1 -1.1 -.016 1 218 181)" d="M-29 -47H-15V13C-15 27 -10 33 0 33S15 27 15 13V-47H29V13C29 38 18 52 0 52S-29 38 -29 13Z"/>
+</svg>Croutone</a><div class="line"><label class="lang"><span>Language / Til</span> <select id="language" aria-label="Language / Til"><option value="en" lang="en">English</option><option value="uz" lang="uz">O‘zbekcha</option></select></label></div></header></nav>
+<main><h1>Backup planner</h1><p>Find the lowest first-year cost within a bank’s monthly budget and downtime allowance.</p>
+<section class="picker"><label>Jury scenario <select id="preset"><option>Original pitch · hypothetical</option></select></label>
+<p id="scope"></p>
+<details id="evidence" hidden><summary>Published rates &amp; workload assumptions</summary>
+<p><a href="https://cloud.google.com/storage/pricing" target="_blank" rel="noreferrer">Google Cloud Storage pricing ↗</a> · Iowa (us-central1) · checked 19 Dec 2026 UTC. Single region, flat namespace, USD list rates.</p>
+<div id="rates"></div>
+<p>Monthly estimate = stored GiB × 720 hours × hourly rate + 10 × A rate + 100 × B rate + retrieved GiB × retrieval rate. Assume 10,000 Class A and 100,000 Class B operations, constant stored volume and same-region reads each 30 days. Round monthly to cents, then multiply by 12 for a modeled year. No credits, early deletion, replication, internet transfer, taxes or discounts. Keep every object at least 90 days. Minimum durations are none, 30 and 90 days respectively.</p>
+<p>Assumed architecture: existing warm compute and a small recovery checkpoint, with bulk reads for drills separate from failover. All three use an unverified 300 s recovery target. Only the Coldline design shares primary identity. This is a design choice, not a class property. Independent means separate identity only. Region loss, compute, setup, staff and network costs are outside scope. $0 upfront represents excluded setup. No provider recovery guarantee or full-service quote.</p>
+</details></section>
+<div class="grid"><form id="scenario" novalidate>
+<div class="line"><h2>Client scenario</h2><button type="reset">↺ Reset example</button></div>
+<label>Monthly budget<span>$<input name="budget" type="number" min="0" max="1000000000" step=".01" value="5000" required>USD</span></label>
+<label>Uptime SLA<span><input name="sla" type="number" min=".000001" max="100" step=".000001" value="99.99" required>%</span></label>
+<label>Downtime already used<span><input name="used" type="number" min="0" max="2592000" step=".001" value="0" required>sec</span></label>
+<label>Outage length<span><input name="outage" type="number" min=".001" max="43200" step=".001" value="60" required>min</span></label>
+<label class="toggle">Shared dependency affected<input type="checkbox" name="shared" checked></label><p id="error" role="alert"></p>
+</form>
+<article aria-live="polite"><section class="hero">
+<svg viewBox="0 0 140 130" fill="#fff9e4" stroke="#171713" stroke-width="3" stroke-linejoin="round" aria-hidden="true">
+<g transform="rotate(-9 70 65)"><path fill="#171713" d="M15 40 83 19 125 44V96L57 118 15 93Z"/>
+<path d="M15 65 83 44 125 68 57 90Z M15 65V87L57 112V90Z M57 90 125 68V90L57 112Z"/>
+<path d="M15 33 83 12 125 36 57 58Z M15 33V55L57 80V58Z M57 58 125 36V58L57 80Z"/>
+<path d="m24 47 15 9m-15 23 15 9M68 65l8-3m-8 35 8-3"/>
+</g><path fill="#ffda36" d="M108 52 79 89H96L89 118 123 75H105Z"/></svg>
+<small id="status"></small><h3 id="choice"></h3><div id="detail"></div>
+<div class="stats"><div><span id="metric0">Monthly cost</span><b id="monthly"></b></div><div><span id="metric1">First-year cost</span><b id="annual"></b></div><div><span id="metric2">Est. downtime</span><b id="estimate"></b></div></div></section>
+<div class="times"><div>30-day allowance<b id="allow"></b></div><div>Remaining now<b id="left"></b></div><div>After outage<b id="margin"></b></div></div>
+<section class="why"><div class="line"><small id="mode"></small><button id="ask">Explain with Gemini</button></div><p id="reason"></p></section></article></div>
+<div class="line"><h2 id="comparison">Hypothetical backups</h2><b id="count"></b></div>
+<div class="table"><table><thead><tr><th>Backup</th><th>Dependency</th><th>Monthly</th><th>Upfront</th><th>Recovery</th><th>Est. down</th><th>Year 1</th><th>Decision</th></tr></thead><tbody id="rows"></tbody></table></div>
+<section class="review">
+<div class="line"><h2>Backup agreement review</h2><strong>Professional legal review required</strong></div>
+<p>Compare fictional contract excerpts with the current scenario. Edit the sample clauses to explore changes. Paste text below or edit the synthetic clauses. Local checks run in your browser.</p>
+<div class="paste">
+<label for="documentText">Paste agreement text for local review</label>
+<textarea id="documentText" autocomplete="off" spellcheck="false" placeholder="Paste plain text here. Clear it to return to the sample clauses."></textarea>
+<div class="line"><span id="localState"></span><button id="clearDoc">Clear pasted text</button></div>
+<p>Local review quotes the first matching sentence per topic. Check the full text for missed clauses. Nothing is saved by this app or sent automatically. Browser extensions, clipboard history and device settings are outside its control.</p>
+</div>
+<div class="line tools"><label>Sample document <select id="sample"><option>Draft service agreement</option><option>Revised service agreement</option></select></label><button id="restore">↺ Restore sample</button></div>
+<div class="clauses"><div id="sources"></div><div id="findings" aria-live="polite"></div></div>
+<p class="note">Offline keyword and number checks cover only these four clauses. They can miss exceptions, negation and conflicting terms. Jurisdiction, data categories, actual recovery performance and commercial approvals are unknown. This is a drafting aid, not legal advice.</p>
+</section>
+<footer><strong>Model assumptions</strong> · A 30-day month allows 2,592,000 × (1 − SLA / 100) seconds of downtime. Used seconds reduce that allowance. A failed shared dependency takes shared backups down for the full outage. Otherwise downtime is the shorter of assumed recovery and outage length. Options that pass the model fit both input limits and are ranked by 12 monthly payments plus upfront cost. Scenario inputs and architectures are illustrative. Numbered presets use published storage rates. No SLA guarantee or infrastructure access.</footer>
+</main><script src="model.js"></script>
+<script src="language.js"></script>
+<script src="review.js"></script>
+<script src="app.js"></script></html>
