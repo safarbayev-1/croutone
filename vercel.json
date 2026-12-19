@@ -1,0 +1,17 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/planner",
+      "destination": "/planner.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/api/admin",
+      "destination": "/planner.html",
+      "permanent": false
+    }
+  ]
+}
