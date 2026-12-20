@@ -93,6 +93,11 @@ function presentDraft(r){
  const warning=t('Draft only. No uptime guarantee. Engineering and legal review required.','Faqat loyiha. Kafolat emas. Muhandis va yurist tekshiruvi zarur.')
  draft.innerHTML='<small>02 · '+t('Proposed SLA','SLA loyihasi')+'</small><h3>'+action+'</h3><p><b>'+cost+'</b> '+note+' '+pricing+'</p><p>'+clause+'</p><p>'+warning+'</p><button id="exportDraft">'+t('Download draft','Loyihani yuklash')+'</button> <button id="editDeal">'+t('Change assumptions','Farazlarni o‘zgartirish')+'</button>'
  area.insertBefore(draft,more)
+ const explainResults=document.createElement('button')
+ explainResults.type='button'
+ explainResults.dataset.tour='results'
+ explainResults.textContent=t('Explain these results','Natijalar bilan tanishish')+' →'
+ area.insertBefore(explainResults,metrics)
  const proof=document.createElement('p')
  proof.textContent=$('status').textContent
  draft.append(proof)

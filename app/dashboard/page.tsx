@@ -1,4 +1,5 @@
 "use client"
+import Script from "next/script"
 import Link from "next/link"
 import { useMemo, useState } from "react"
 import { LangSwitch, useLang } from "@/components/i18n"
@@ -54,7 +55,12 @@ export default function Dashboard() {
               MiraPay / {t("Fictional bank deal", "Faraziy bank bitimi")}
             </p>
             <h1 className="text-3xl font-bold tracking-tight md:text-5xl">
-              {t("Can we promise", "Va’da bera olamizmi")} {cfg.target}%?
+              {t(
+                "Can we promise " + cfg.target + "%?",
+                "Bankka " +
+                  String(cfg.target).replace(".", ",") +
+                  "% uzluksizlikni va’da qila olamizmi?"
+              )}
             </h1>
           </div>
           <button
@@ -66,7 +72,11 @@ export default function Dashboard() {
             {t("Run again", "Qayta sinash")} ↻
           </button>
         </div>
-        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+        <Script src="/tour.js" strategy="afterInteractive" />
+        <button data-tour="dashboard" className="rounded-full border border-yellow-500 bg-yellow-100 px-4 py-2 text-sm font-semibold hover:bg-yellow-200">
+          {t("Show me around", "Panel bilan tanishish")} →
+        </button>
+        <div id="choices" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
           {SCENARIOS.map((s) => (
             <button
               key={s.id}
@@ -128,7 +138,7 @@ export default function Dashboard() {
             </Card>
           ))}
         </div>
-        <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
+        <div id="charts" className="grid gap-4 lg:grid-cols-[2fr_1fr]">
           <Card className="min-w-0">
             <CardHead
               title={t(
