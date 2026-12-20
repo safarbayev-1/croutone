@@ -107,7 +107,7 @@ $('presets').onclick=e=>{
 }
 function start(replay,initial=false){
  if(!$('config').checkValidity()){$('tune').open=true;$('config').reportValidity();return}
- if(!replay || seed===undefined){
+ if(!replay){
   let fresh
   do{fresh=crypto.getRandomValues(new Uint32Array(1))[0]}while(fresh===seed)
   seed=fresh

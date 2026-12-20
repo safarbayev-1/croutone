@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict')
-const {extract} = require('../api/extract')
+const {extract} = require('../lib/extract')
 const {generate, read} = require('../public/terms')
 
 async function test() {

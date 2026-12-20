@@ -123,3 +123,18 @@ lang.addEventListener('change',()=>{
 sample(false)
 
 if(location.hash==='#tools') $('tools').open=true
+
+function resumeDashboard(){
+ const q=new URLSearchParams(location.search)
+ const scenario=['original','ai-drop','storm','regions'].indexOf(q.get('scenario'))
+ const target=Number(q.get('target'))
+ const value=Number(q.get('seed'))
+ if(scenario<0||!q.has('seed')||!Number.isInteger(value)||value<0||value>4294967295||target<98||target>100||!Number.isFinite(target))return
+ sample(scenario===1||scenario===2)
+ $('presets').querySelector('[data-case="'+scenario+'"]').click()
+ cfg.target=target
+ labels()
+ $('seed').value=value
+ start(true)
+}
+resumeDashboard()

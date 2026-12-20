@@ -1,16 +1,24 @@
 {
-  "framework": null,
-  "outputDirectory": "public",
+  "framework": "nextjs",
   "rewrites": [
     {
       "source": "/planner",
       "destination": "/planner.html"
+    },
+    {
+      "source": "/lab",
+      "destination": "/stack.html"
     }
   ],
   "redirects": [
     {
       "source": "/api/admin",
       "destination": "/planner.html",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
       "permanent": false
     }
   ]
