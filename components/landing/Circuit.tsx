@@ -32,7 +32,6 @@ export function Circuit() {
         transition={{ duration: 0.8 }}
         className="mx-auto max-w-3xl text-center"
       >
-        <div className="lx-mono mb-5 text-[11px] uppercase tracking-[0.25em] text-[var(--lx-mars)]">03 · {t("The engine", "Dvigatel")}</div>
         <h2 className="lx-display text-[clamp(2rem,4.6vw,3.8rem)] font-medium leading-[1.02]">
           {t("Five suppliers in. Three answers out.", "Beshta provayder kiradi. Uchta javob chiqadi.")}
         </h2>

@@ -2,60 +2,37 @@
 
 import { useEffect, useRef } from "react"
 
-/* Three depths of stars on one canvas. Nearer layers drift more with
-   scroll, so the page reads as moving through space, not over a picture. */
 export function Starfield() {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const canvas = ref.current!
-    const ctx = canvas.getContext("2d")!
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
-    let w = 0, h = 0, raf = 0
-    const dpr = Math.min(2, window.devicePixelRatio || 1)
-    type Star = { x: number; y: number; r: number; z: number; tw: number; hue: number }
-    let stars: Star[] = []
+    const ctx = canvas.getContext("2d")
+    if (!ctx) return
 
-    const seed = () => {
-      w = canvas.clientWidth
-      h = canvas.clientHeight
-      canvas.width = w * dpr
-      canvas.height = h * dpr
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const n = Math.round((w * h) / 2600)
-      stars = Array.from({ length: n }, () => {
-        const z = Math.random()
-        return { x: Math.random() * w, y: Math.random() * h * 3, r: 0.3 + z * 1.3, z, tw: Math.random() * Math.PI * 2, hue: Math.random() < 0.12 ? 20 : Math.random() < 0.2 ? 200 : 0 }
-      })
-    }
-
-    const draw = (t: number) => {
-      ctx.clearRect(0, 0, w, h)
-      const sy = window.scrollY
-      for (const s of stars) {
-        const y = (((s.y - sy * (0.05 + s.z * 0.25)) % (h * 3)) + h * 3) % (h * 3)
-        if (y > h) continue
-        const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t / 900 + s.tw)) * (0.4 + s.z * 0.6)
-        ctx.fillStyle = s.hue ? `hsla(${s.hue}, 90%, 80%, ${a})` : `rgba(255,255,255,${a})`
-        ctx.beginPath()
-        ctx.arc(s.x, y, s.r, 0, Math.PI * 2)
-        ctx.fill()
+    // Paint once per viewport size. Scrolling moves the layer without repainting stars.
+    function paint() {
+      const w = canvas.clientWidth
+      const h = canvas.clientHeight
+      const ratio = Math.min(1.5, window.devicePixelRatio)
+      canvas.width = w * ratio
+      canvas.height = h * ratio
+      ctx!.setTransform(ratio, 0, 0, ratio, 0, 0)
+      let seed = 17
+      const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+      for (let i = 0; i < w * h / 7800; i++) {
+        const shade = random()
+        ctx!.fillStyle = shade < 0.12 ? "#ffc6a8" : shade < 0.3 ? "#a8dfff" : "#fff"
+        ctx!.globalAlpha = 0.35 + random() * 0.55
+        ctx!.beginPath()
+        ctx!.arc(random() * w, random() * h, 0.3 + random() * 1.3, 0, Math.PI * 2)
+        ctx!.fill()
       }
-      if (!reduce) raf = requestAnimationFrame(draw)
     }
-
-    seed()
-    raf = requestAnimationFrame(draw)
-    const onResize = () => seed()
-    const onScroll = () => { if (reduce) draw(0) }
-    window.addEventListener("resize", onResize)
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener("resize", onResize)
-      window.removeEventListener("scroll", onScroll)
-    }
+    const resize = new ResizeObserver(paint)
+    resize.observe(canvas)
+    return () => resize.disconnect()
   }, [])
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-0 h-full w-full" />
+  return <canvas ref={ref} aria-hidden className="lx-stars pointer-events-none fixed inset-x-0 top-0 z-0 h-[112lvh] w-full" />
 }

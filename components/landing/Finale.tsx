@@ -68,13 +68,12 @@ export function FinalCta() {
       <div className="pointer-events-none absolute -bottom-[62vw] left-1/2 size-[110vw] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_0%,#ff8a5c_0%,#c4471d_18%,#5a1806_42%,transparent_62%)] opacity-70 blur-[2px]" />
       <div className="pointer-events-none absolute -bottom-[64vw] left-1/2 size-[112vw] -translate-x-1/2 rounded-full shadow-[0_-30px_120px_20px_rgba(255,107,53,.35)]" />
       <motion.div
-        initial={{ opacity: 0, y: 50, filter: "blur(12px)" }}
-        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-10% 0px" }}
         transition={{ duration: 0.9 }}
         className="relative z-10 mx-auto max-w-4xl text-center"
       >
-        <div className="lx-mono mb-6 text-[11px] uppercase tracking-[0.3em] text-[var(--lx-mars)]">05 · {t("Your turn", "Navbat sizda")}</div>
         <h2 className="lx-display text-[clamp(2.6rem,7vw,6rem)] font-medium leading-[0.95]">
           {t("Sign deals you", "Imzolagan bitimlaringizni")} <span className="lx-grad">{t("can keep.", "bajara olasiz.")}</span>
         </h2>

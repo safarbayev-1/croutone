@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { motion, useScroll, useSpring } from "motion/react"
+import { MotionConfig } from "motion/react"
 import { LangSwitch, useLang } from "@/components/i18n"
 import { Logo } from "@/components/logo"
 import { Starfield } from "./Starfield"
@@ -15,13 +15,11 @@ import "./landing.css"
 
 export function Landing() {
   const { t, lang } = useLang()
-  const { scrollYProgress } = useScroll()
-  const bar = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
-
   return (
+    <MotionConfig reducedMotion="user">
     <div className="lx relative min-h-screen">
       <Starfield />
-      <motion.div style={{ scaleX: bar }} className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-[#ffca13] via-[#ff6b35] to-[#e5484d]" />
+      <div className="lx-progress fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-[#ffca13] via-[#ff6b35] to-[#e5484d]" />
 
       <header className="fixed inset-x-0 top-0 z-40">
         <div className="mx-auto mt-3 flex max-w-6xl items-center justify-between rounded-full px-3 py-2 lx-glass sm:mx-4 lg:mx-auto">
@@ -54,5 +52,6 @@ export function Landing() {
         <FinalCta />
       </main>
     </div>
+    </MotionConfig>
   )
 }

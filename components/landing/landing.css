@@ -80,7 +80,7 @@
   position: absolute;
   inset: 0;
   opacity: 0.35;
-  mix-blend-mode: overlay;
+
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
 }
 .mars-shade {
@@ -99,7 +99,7 @@
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(circle, rgba(255, 107, 53, 0.28) 0%, rgba(255, 107, 53, 0.08) 45%, transparent 70%);
-  filter: blur(10px);
+
 }
 
 /* orbits are drawn in SVG; satellites ride them with animateMotion */
@@ -169,3 +169,30 @@
 @media (prefers-reduced-motion: reduce) {
   .mars-surface, .wire-pulse, .node-ping, .lx-cta::before, .scroll-cue { animation: none; }
 }
+
+.lx-progress { display: none; }
+.is-paused .mars-surface { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.lx) { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) {
+    .lx-hero { view-timeline-name: --opening; }
+    .lx-planet, .lx-headline {
+      animation: planet-drift linear both;
+      animation-timeline: --opening;
+      animation-range: exit 0% exit 100%;
+    }
+    .lx-headline { animation-name: headline-out; animation-range: exit 0% exit 80%; }
+    .lx-progress {
+      display: block;
+      animation: page-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes page-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes planet-drift { to { transform: translateY(14svh); } }
+@keyframes headline-out { to { transform: translateY(-6svh); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) and (animation-timeline: scroll()) {
+  .lx-stars { animation: stars-drift linear both; animation-timeline: scroll(root); }
+}
+@keyframes stars-drift { to { transform: translateY(-10lvh); } }

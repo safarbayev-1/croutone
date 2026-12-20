@@ -4,7 +4,7 @@ import { useRef, useState } from "react"
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react"
 import { useLang } from "@/components/i18n"
 
-/* A pinned scene, four screens tall. Scrolling spends the bank's
+/* A pinned scene, two and a half screens tall. Scrolling spends the bank's
    monthly downtime allowance: at 99.99% over 30 days that is 259.2 s.
    Incidents land on a 30-day strip and each one eats into the bar. */
 const ALLOW = 259.2
@@ -22,10 +22,14 @@ export function Drain() {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] })
   const [p, setP] = useState(0)
-  useMotionValueEvent(scrollYProgress, "change", (v) => setP(v))
+  // Re-render only when the story or incident count changes.
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const stage = [0.75, 0.72, 0.63, 0.51, 0.4, 0.39, 0.27, 0.15].find(x => v >= x)
+    setP(stage ?? 0)
+  })
 
   /* incidents arrive between 15% and 85% of the scene */
-  const shown = INCIDENTS.filter((_, i) => p > 0.15 + i * 0.12)
+  const shown = INCIDENTS.filter((_, i) => p >= (15 + i * 12) / 100)
   const used = shown.reduce((s, x) => s + x.s, 0)
   const left = ALLOW - used
   const over = left < 0
@@ -41,16 +45,15 @@ export function Drain() {
   const glow = useTransform(scrollYProgress, [0.6, 0.9], [0, 1])
 
   return (
-    <section id="drain" ref={ref} className="relative h-[400vh]">
+    <section id="drain" ref={ref} className="relative h-[250svh]">
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
         <motion.div style={{ opacity: glow }} className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_120%,rgba(229,72,77,.28),transparent_60%)]" />
         <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-12 px-6 lg:grid-cols-[1.1fr_1fr] lg:items-center">
           <div>
-            <div className="lx-mono mb-5 text-[11px] uppercase tracking-[0.25em] text-[var(--lx-mars)]">01 · {t("The promise", "Va’da")}</div>
             <motion.h2
               key={step.en}
-              initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="lx-display text-[clamp(2rem,4.6vw,3.8rem)] font-medium leading-[1.02]"
             >

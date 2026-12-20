@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useMemo, useEffect, useRef, useState } from "react"
 import { animate, motion, useInView } from "motion/react"
 import { useLang } from "@/components/i18n"
 import { engine, fmtMoney, type Result } from "@/lib/engine"
@@ -31,8 +31,11 @@ export function LiveEngine() {
 
   const allow = engine.allowance(99.9)
   const max = res ? Math.max(allow * 2.2, res.p95 * 1.15) : 1
-  const bins = Array.from({ length: BINS }, () => 0)
-  if (res) for (const r of res.rows) bins[Math.min(BINS - 1, Math.floor((r.down / max) * BINS))]++
+  const bins = useMemo(() => {
+    const counts = Array.from({ length: BINS }, () => 0)
+    if (res) for (const r of res.rows) counts[Math.min(BINS - 1, Math.floor((r.down / max) * BINS))]++
+    return counts
+  }, [res, max])
   const top = Math.max(1, ...bins)
   const allowBin = res ? (allow / max) * BINS : 0
 
@@ -47,7 +50,6 @@ export function LiveEngine() {
           viewport={{ once: true, margin: "-15% 0px" }}
           transition={{ duration: 0.8 }}
         >
-          <div className="lx-mono mb-5 text-[11px] uppercase tracking-[0.25em] text-[var(--lx-mars)]">04 · {t("Prediction", "Bashorat")}</div>
           <h2 className="lx-display text-[clamp(2rem,4.6vw,3.6rem)] font-medium leading-[1.02]">
             {t("This chart was just computed. In your browser.", "Bu grafik hozirgina hisoblandi. Brauzeringizda.")}
           </h2>

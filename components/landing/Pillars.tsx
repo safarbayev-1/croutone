@@ -1,11 +1,12 @@
 "use client"
 
+import { Scale, Coins, ChartNoAxesCombined, type LucideIcon } from "lucide-react"
 import { motion } from "motion/react"
 import { useLang } from "@/components/i18n"
 
 const reveal = {
-  initial: { opacity: 0, y: 50, filter: "blur(10px)" },
-  whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
+  initial: { opacity: 0, y: 50 },
+  whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-15% 0px" },
 }
 
@@ -16,7 +17,6 @@ export function Pillars() {
   return (
     <section id="platform" className="relative mx-auto max-w-6xl px-6 py-32">
       <motion.div {...reveal} transition={{ duration: 0.8 }} className="max-w-3xl">
-        <div className="lx-mono mb-5 text-[11px] uppercase tracking-[0.25em] text-[var(--lx-mars)]">02 · {t("The platform", "Platforma")}</div>
         <h2 className="lx-display text-[clamp(2rem,4.6vw,3.8rem)] font-medium leading-[1.02]">
           {t("Contracts, money and probability", "Shartnomalar, pul va ehtimollik")} <span className="text-[var(--lx-mute)]">{t("in one place.", "bir joyda.")}</span>
         </h2>
@@ -25,7 +25,7 @@ export function Pillars() {
       <div className="mt-16 grid gap-5 md:grid-cols-3">
         {/* LAW */}
         <motion.article {...reveal} transition={{ duration: 0.8, delay: 0 }} className="lx-glass group relative overflow-hidden rounded-3xl p-6">
-          <Tag n="A" label={t("Law", "Huquq")} hue="#a689ff" />
+          <Tag icon={Scale} label={t("Law", "Huquq")} hue="#a689ff" />
           <h3 className="lx-display mt-5 text-2xl font-medium">{t("Reads the fine print", "Mayda shriftni o‘qiydi")}</h3>
           <p className="mt-2 text-sm leading-relaxed text-[var(--lx-mute)]">
             {t(
@@ -46,7 +46,7 @@ export function Pillars() {
 
         {/* MONEY */}
         <motion.article {...reveal} transition={{ duration: 0.8, delay: 0.12 }} className="lx-glass relative overflow-hidden rounded-3xl p-6">
-          <Tag n="B" label={t("Finance", "Moliya")} hue="#ffca13" />
+          <Tag icon={Coins} label={t("Finance", "Moliya")} hue="#ffca13" />
           <h3 className="lx-display mt-5 text-2xl font-medium">{t("Follows every dollar", "Har bir dollarni kuzatadi")}</h3>
           <p className="mt-2 text-sm leading-relaxed text-[var(--lx-mute)]">
             {t(
@@ -80,7 +80,7 @@ export function Pillars() {
 
         {/* SIMULATION */}
         <motion.article {...reveal} transition={{ duration: 0.8, delay: 0.24 }} className="lx-glass relative overflow-hidden rounded-3xl p-6">
-          <Tag n="C" label={t("Simulation", "Simulyatsiya")} hue="#ff6b35" />
+          <Tag icon={ChartNoAxesCombined} label={t("Simulation", "Simulyatsiya")} hue="#ff6b35" />
           <h3 className="lx-display mt-5 text-2xl font-medium">{t("Lives the deal 12,000 times", "Bitimni 12 000 marta yashaydi")}</h3>
           <p className="mt-2 text-sm leading-relaxed text-[var(--lx-mute)]">
             {t(
@@ -110,10 +110,10 @@ export function Pillars() {
   )
 }
 
-function Tag({ n, label, hue }: { n: string; label: string; hue: string }) {
+function Tag({ icon: Icon, label, hue }: { icon: LucideIcon; label: string; hue: string }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="lx-mono grid size-7 place-items-center rounded-lg text-[11px] font-semibold text-black" style={{ background: hue }}>{n}</span>
+      <span className="grid size-10 place-items-center rounded-xl text-black" style={{ background: hue }}><Icon size={22} strokeWidth={2} aria-hidden="true" /></span>
       <span className="lx-mono text-[11px] uppercase tracking-[0.2em] text-[var(--lx-mute)]">{label}</span>
     </div>
   )
