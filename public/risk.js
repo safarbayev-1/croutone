@@ -13,7 +13,7 @@ function model(i,k){
  const supplier=k===5?0:(fee+cost-total)*rate/100
  return {cost,down,limit,bank,supplier,gap:Math.max(0,bank-supplier),balance:5000-cost-bank+supplier}
 }
-let seconds=0,timer
+let step=0
 function options(node,items){
  const old=node.selectedIndex
  node.innerHTML=items.map(s=>'<option>'+s+'</option>').join('')
@@ -30,15 +30,15 @@ function render(){
  options(provider,providers.map(p=>p[0]+' · '+t(p[1],p[2])+' · '+money(p[3])))
  get('what').textContent=t('Amendment to simulate','Sinov uchun o‘zgarish')
  options(change,[t('No change','O‘zgarishsiz'),t('Backup shares failed service','Zaxira ham nosoz xizmatga bog‘liq'),t('Privacy policy allows region B too','Maxfiylik qoidasi B hududiga ham ruxsat beradi'),t('Provider adds $600 per month','Provayder oyiga $600 qo‘shadi'),t('Bank requires 99.999% uptime','Bank 99.999% uzluksiz ishlashni talab qiladi'),t('Provider removes credits','Provayder kompensatsiyani bekor qiladi')])
- get('run').textContent=t('Run 12-second walkthrough','12 soniyalik sinovni boshlash')
+ get('run').textContent=step===3?t('Start over','Qayta boshlash'):t('Next step →','Keyingi bosqich →')
  get('skip').textContent=t('Show result now','Natijani hozir ko‘rish')
- get('skip').disabled=seconds===12
- get('progress').value=seconds
+ get('skip').disabled=step===3
+ get('progress').value=step
  const i=provider.selectedIndex,k=change.selectedIndex
  const p=providers[i],a=model(i,0),b=model(i,k)
- const stage=Math.floor(seconds/4)
+ const stage=step
  const phase=[t('Provider · Check the changed clause and credit.','Provayder · Band va kompensatsiyani tekshiring.'),t('Agency · Compare recovery against the allowance.','Agentlik · Tiklanish vaqtini chegara bilan solishtiring.'),t('Bank · Calculate the customer credit.','Bank · Mijoz kompensatsiyasini hisoblang.'),t('Complete · Compare the two outcomes.','Yakun · Ikki natijani solishtiring.')]
- get('stage').textContent=seconds===0&&!timer?t('Ready · Calculations are instant. Playback explains each step.','Tayyor · Hisob darhol bajariladi. Namoyish har bir qadamni tushuntiradi.'):phase[stage]
+ get('stage').textContent=step===0?t('Ready · Calculations are instant. Step through the example.','Tayyor · Hisob darhol bajariladi. Namoyish har bir qadamni tushuntiradi.'):phase[stage]
  const card=(n,title,detail)=>'<article class="'+(stage===n?'active':'')+'"><b>'+title+'</b>'+detail+'</article>'
  get('flow').innerHTML=card(0,p[0],money(b.supplier)+t(' supplier credit',' kompensatsiya'))+'<i>→</i>'+
  card(1,t('IT agency','IT agentligi'),stage<1?'…':b.down+' s / '+b.limit+' s '+t('allowed','chegara'))+'<i>→</i>'+
@@ -53,25 +53,12 @@ function render(){
  get('files').innerHTML=[i,...[0,1,2].filter(j=>j!==i),3].map(j=>card(-1,j===3?t('Agency → Bank','Agentlik → Bank'):providers[j][0],rows.slice(j*3,j*3+3).map(([name,text],n)=>'<details><summary>'+names[j===3?3:n]+'</summary><blockquote>“'+t(...text)+'”</blockquote><a download href="'+name+'.txt">'+t('Download','Yuklash')+' · TXT</a></details>').join(''))).join('')
 }
 function finish(){
- clearInterval(timer);timer=null;seconds=12;render()
+ step=3;render()
 }
 function reset(){
- clearInterval(timer);timer=null;seconds=0;render()
+ step=0;render()
 }
-get('run').onclick=()=>{
- clearInterval(timer)
- const start=performance.now()
- seconds=0
- timer=setInterval(()=>{
-  const next=Math.floor((performance.now()-start)/1000)
-  if(next>=12)return finish()
-  if(seconds===next)return
-  seconds=next
-  if(seconds%4===0)render()
-  else get('progress').value=seconds
- },100)
- render()
-}
+get('run').onclick=()=>{step=(step+1)%4;render()}
 get('skip').onclick=finish
 provider.onchange=change.onchange=reset
 lang.onchange=render

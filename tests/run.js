@@ -86,3 +86,10 @@ async function resilience(){
  console.log('Adapter success, 429, 500, network, malformed, blank and timeout passed')
 }
 resilience()
+const forecastModel = require('../public/stack-model')
+const unseen=forecastModel.forecast('000000000000')
+require('node:assert/strict').ok(Math.abs(unseen.hi-(1-.05**(1/13)))<1e-10)
+require('node:assert/strict').equal(unseen.naive,0)
+require('node:assert/strict').equal(forecastModel.forecast('101010101010').prob,.5)
+require('node:assert/strict').throws(()=>forecastModel.forecast('01'))
+console.log('Forecast posterior and baseline checks passed')

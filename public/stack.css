@@ -1,0 +1,66 @@
+main{padding-bottom:70px}header a{text-decoration:none}#planner{font-size:14px;display:inline-block;margin:22px 0 32px}
+h1{font-size:clamp(32px,4.5vw,55px)}main>p{max-width:86ch}
+button,input{font:inherit;border:1px solid #aba99e;border-radius:9px;background:white;color:inherit;padding:10px;font-size:15px}
+button{font-weight:650;cursor:pointer;border-color:#181812}
+button:hover,button[aria-pressed=true],#run{background:#181812;color:white}
+.presets,.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:22px 0}
+details{border:1px solid #c2bdab;background:#fffef8;border-radius:14px;margin:9px 0;overflow:hidden}
+summary{cursor:pointer;font-weight:bold;padding:16px}
+summary em{float:right;font:500 14px/1.7 Arial;color:#59584f}
+details[open] summary{background:#fff1ae}
+.fields,.metrics,.advice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:16px}
+.fields label{font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between}
+input{width:100%;min-width:0;margin-top:6px}
+input:invalid{border:2px solid #ae310c}
+input[type=checkbox]{align-self:start;width:25px;height:25px;accent-color:#181812}
+#deal{border-color:#181812}
+#status{font-size:14px}progress{width:100%;accent-color:#181812}
+#results{scroll-margin:24px;outline:none}
+.metrics{padding:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.metrics div{background:#181812;color:white;border-radius:16px;padding:20px}
+.metrics div:first-child{background:#ffda36;color:#181812}
+.metrics b{display:block;font-size:clamp(27px,3vw,40px);letter-spacing:-1px}
+.metrics span{font-size:14px}
+.advice{padding:0;grid-template-columns:1fr 1fr;margin:22px 0}
+.advice div{background:white;border:1px solid #c2bdab;border-radius:14px;padding:20px;min-width:0}
+.advice p{margin-bottom:0;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:right;table-layout:fixed}
+td,th{padding:10px 5px;border-bottom:1px solid #cbc8bc;overflow-wrap:anywhere}
+th:first-child,td:first-child{text-align:left;width:44%}
+#explain{padding:0 18px;font-size:15px}
+#results h2{margin:26px 0 16px}
+#results button{margin:16px 0}
+@media(max-width:760px){.fields{grid-template-columns:1fr 1fr}.metrics,.advice{grid-template-columns:1fr}summary em{float:none;display:block;margin-left:18px;font-size:13px}table{font-size:13px}.fields{padding:12px;gap:12px}.metrics div{padding:13px 18px}.metrics b{display:inline-block;margin-right:12px}.metrics small{margin-bottom:4px}}
+.policy{background:#fff1ae;border-radius:14px;padding:18px;margin:16px 0}.policy p,#results .policy button{margin-bottom:0}
+#drivers p,#sourceBody{padding:0 16px;font-size:15px}
+#drivers .presets{margin:12px 16px}
+#sourceBody{padding:16px}
+.range{margin-top:18px;padding:20px;background:#fffef8;border:1px solid #c2bdab;border-radius:14px}
+.range p{font-size:15px}
+.bins{height:95px;display:flex;align-items:end;gap:3px;border-bottom:1px solid}
+.bins i{background:#e8ab00;flex:1;border-radius:4px 4px 0 0}
+.bins i:nth-child(-n+8){background:#985535}
+.bins i:nth-child(n+17){background:#256950}
+.quant{display:flex;justify-content:space-between;gap:4px;font-size:14px;padding-top:9px}
+.quant span{min-width:0;overflow-wrap:anywhere}
+.quant b{display:block;font-size:clamp(14px,2vw,24px)}
+.quant span:last-child{text-align:right}
+#results .metrics b{overflow-wrap:anywhere}
+@media(max-width:520px){.range{padding:12px}.quant{font-size:12px}.bins{gap:1px}}
+#seed{width:144px;margin:0}.actions label{font-size:14px}
+.case{background:#ffda36;border:2px solid;border-radius:18px;padding:clamp(16px,4vw,36px);margin:26px 0 42px;box-shadow:4px 5px}
+.case button,#useForecast{display:block;margin-top:18px;background:#181812;color:white}
+.case p{color:#26261c;max-width:75ch}
+#lab{scroll-margin:20px}
+#forecasts{margin-bottom:40px}
+#forecasts details p{padding:0 18px}
+.frow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid #cdc8b5}
+.frow>div:first-child{flex:1 1 480px;min-width:0}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:7px}
+.months button{font-size:14px;padding:8px 0;color:#181812;background:white}
+.months button[aria-pressed=true]{color:#191916;background:#ffda36;border:2px solid}
+.months button:disabled{cursor:default;opacity:1}
+.stats{min-width:235px;font-size:14px}
+.stats strong{font-size:24px}
+#score{font-weight:650}
+@media(max-width:600px){.months{grid-template-columns:repeat(6,1fr)}}

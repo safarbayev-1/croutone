@@ -16,9 +16,9 @@
 <path fill="none" stroke="#fff4c0" stroke-opacity=".46" stroke-width="2" d="M30 106 166 150Q176 152 176 165L175 287"/>
 <path fill="#ffca14" d="M141 170V193L87 178C72 174 63 181 63 198C63 213 71 222 84 226L141 242V266L82 249C56 241 40 222 40 194C40 161 60 146 86 154Z"/>
 <path fill="#171619" transform="matrix(1 -1.1 -.016 1 218 181)" d="M-29 -47H-15V13C-15 27 -10 33 0 33S15 27 15 13V-47H29V13C29 38 18 52 0 52S-29 38 -29 13Z"/>
-</svg>Croutone</a><div class="line"><label class="lang"><span>Language / Til</span> <select id="language" aria-label="Language / Til"><option value="en" lang="en">English</option><option value="uz" lang="uz">O‘zbekcha</option></select></label></div></header></nav>
+</svg>Croutone</a><div class="line"><label class="lang"><span>Language / Til</span> <select id="language" aria-label="Language / Til"><option value="en" lang="en">English</option><option value="uz" lang="uz">O‘zbekcha</option></select></label></div></header><div class="pages"><a href="index.html" data-page="index"><span lang="en">Home</span><span lang="uz">Bosh sahifa</span></a><a aria-current="page" href="planner.html" data-page="planner"><span lang="en">AI & backup planner</span><span lang="uz">AI va zaxira rejasi</span></a><a href="stack.html" data-page="stack"><span lang="en">Forecast & simulate</span><span lang="uz">Prognoz va sinov</span></a></div></nav>
 <main><h1>Backup planner</h1><p>Find the lowest first-year cost within a bank’s monthly budget and downtime allowance.</p>
-<details id="riskPanel" style="margin:16px 0"><summary id="riskLabel" style="cursor:pointer;background:#ffda25;padding:14px;border-radius:12px;font-weight:bold">Contract risk simulator</summary><iframe title="Contract risk / Shartnoma xavfi" id="riskFrame" style="width:100%;border:0;height:78vh"></iframe></details><section class="picker"><label>Jury scenario <select id="preset"><option>Original pitch · hypothetical</option></select></label>
+<a id="stackLink" style="display:inline-block;color:inherit;font-weight:700;margin-top:16px" href="stack.html">Simulate five providers ↗</a><section id="assistantBox"></section><details id="riskPanel" style="margin:16px 0"><summary id="riskLabel" style="cursor:pointer;background:#ffda25;padding:14px;border-radius:12px;font-weight:bold">Contract risk simulator</summary><iframe title="Contract risk / Shartnoma xavfi" id="riskFrame" style="width:100%;border:0;height:78vh"></iframe></details><section class="picker"><label>Jury scenario <select id="preset"><option>Original pitch · hypothetical</option></select></label>
 <p id="scope"></p>
 <details id="evidence" hidden><summary>Published rates &amp; workload assumptions</summary>
 <p><a href="https://cloud.google.com/storage/pricing" target="_blank" rel="noreferrer">Google Cloud Storage pricing ↗</a> · Iowa (us-central1) · checked 19 Dec 2026 UTC. Single region, flat namespace, USD list rates.</p>
@@ -64,4 +64,11 @@
 </main><script src="model.js"></script>
 <script src="language.js"></script>
 <script src="review.js"></script>
-<script src="app.js"></script><script src="panel.js"></script></html>
+<script src="app.js"></script><script src="panel.js"></script><script>
+{
+ const menuLang=document.getElementById('language')
+ const links=()=>document.querySelectorAll('[data-page]').forEach(a=>a.href=a.dataset.page+'.html?lang='+menuLang.value)
+ menuLang.addEventListener('change',links)
+ links()
+}
+</script></html>

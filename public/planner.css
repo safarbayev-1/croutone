@@ -139,3 +139,17 @@ header .line{gap:5px}
 .lang select{padding:5px}
 .brand{font-size:18px}
 }
+
+.pages{display:flex;align-items:center;gap:10px;max-width:1160px;margin:auto;padding:0 5% 14px}
+.pages a{display:block;font:600 14px/1.3 Arial;text-align:center;text-decoration:none;color:inherit;border-radius:9px;padding:9px 12px}
+.pages a[aria-current]{background:#181812;color:#ffda36}
+.pages a:hover{text-decoration:underline}
+@media(max-width:520px){.pages{padding:0 8px 12px;gap:3px}.pages a{font-size:12px;padding:8px 6px}}
+
+html[lang=en] .pages [lang=uz],html[lang=uz] .pages [lang=en]{display:none}
+#assistantBox{border:1px solid #171713;border-radius:15px;padding:18px;background:#fffef8;margin-top:18px}
+#assistantBox h2{margin:6px 0}
+#assistantBox button{margin:12px 6px 12px 0;background:#171713;color:#fff;border-radius:8px;padding:9px}
+#assistantBox a{color:inherit;font-weight:700}
+#assistantBox textarea{min-height:64px}
+#answer{color:inherit;background:#ffda36;border-radius:8px;padding:13px;margin:10px 0;overflow-wrap:anywhere}
