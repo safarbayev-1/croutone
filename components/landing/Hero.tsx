@@ -60,9 +60,9 @@ export function Hero() {
                 <ellipse id={`orbit-${i}`} className={"orbit-path" + (i === 2 ? " on" : "")} rx={o.rx} ry={o.ry} />
                 <g>
                   <animateMotion dur={`${o.dur}s`} repeatCount="indefinite" rotate="0" path={`M ${o.rx} 0 A ${o.rx} ${o.ry} 0 1 1 ${-o.rx} 0 A ${o.rx} ${o.ry} 0 1 1 ${o.rx} 0`} />
-                  <circle r="5" fill={SUPPLIERS[i].hue} />
-                  <circle r="14" fill={SUPPLIERS[i].hue} opacity=".18" />
-                  <text fontSize="11" fill="rgba(255,255,255,.55)" className="lx-mono" dy="-14" textAnchor="middle">
+                  <circle r="5" fill={i === 0 ? "#e0b000" : SUPPLIERS[i].hue} />
+                  <circle r="14" fill={i === 0 ? "#e0b000" : SUPPLIERS[i].hue} opacity=".18" />
+                  <text fontSize="11" fill="rgba(38,53,49,.85)" className="lx-mono" dy="-14" textAnchor="middle">
                     {SUPPLIERS[i].vendor}
                   </text>
                 </g>

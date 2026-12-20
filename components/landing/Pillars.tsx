@@ -25,7 +25,7 @@ export function Pillars() {
       <div className="mt-16 grid gap-5 md:grid-cols-3">
         {/* LAW */}
         <motion.article {...reveal} transition={{ duration: 0.8, delay: 0 }} className="lx-glass group relative overflow-hidden rounded-3xl p-6">
-          <Tag icon={Scale} label={t("Law", "Huquq")} hue="#a689ff" />
+          <Tag icon={Scale} label={t("Law", "Huquq")} hue="#c9baff" />
           <h3 className="lx-display mt-5 text-2xl font-medium">{t("Reads the fine print", "Mayda shriftni o‘qiydi")}</h3>
           <p className="mt-2 text-sm leading-relaxed text-[var(--lx-mute)]">
             {t(
@@ -33,13 +33,13 @@ export function Pillars() {
               "Har bir provayder bandidan uzluksizlik, narx va kompensatsiyani ajratadi, manba gapni keltiradi va yuristga ko‘rsatish uchun belgilaydi.",
             )}
           </p>
-          <div className="lx-mono mt-6 rounded-2xl bg-black/40 p-4 text-[12px] leading-relaxed text-[var(--lx-mute)]">
+          <div className="lx-mono mt-6 rounded-2xl bg-[#f4f0de] p-4 text-[12px] leading-relaxed text-[var(--lx-mute)]">
             {t("Aster AI guarantees ", "Aster AI oylik ")}
-            <Mark delay={0.3} c="#a689ff">99.8%</Mark>
+            <Mark delay={0.3} c="#533593">99.8%</Mark>
             {t(" monthly uptime for ", " uzluksizlikni ")}
-            <Mark delay={0.6} c="#ffca13">$1,500</Mark>
+            <Mark delay={0.6} c="#735500">$1,500</Mark>
             {t(" a month. A missed month earns a ", " oylik to‘lov evaziga kafolatlaydi. Buzilgan oy uchun ")}
-            <Mark delay={0.9} c="#5ee6ff">10%</Mark>
+            <Mark delay={0.9} c="#10685e">10%</Mark>
             {t(" service credit.", " kompensatsiya beriladi.")}
           </div>
         </motion.article>
@@ -54,11 +54,11 @@ export function Pillars() {
               "To‘lovlar, valyuta tebranishlari, narx zarbalari va kompensatsiyalar oyma-oy hisoblanadi, qoplanmagan farq kutilmagan bo‘lmaydi.",
             )}
           </p>
-          <div className="mt-6 flex h-[132px] items-end gap-3 rounded-2xl bg-black/40 p-4">
+          <div className="mt-6 flex h-[132px] items-end gap-3 rounded-2xl bg-[#f4f0de] p-4">
             {[
-              { v: 100, l: t("Owed", "Qarz"), c: "#ffffff", s: "$1,000" },
-              { v: 13, l: t("Covered", "Qoplangan"), c: "#5ee6ff", s: "−$130", off: 87 },
-              { v: 87, l: t("Gap", "Farq"), c: "#ff5a5f", s: "$870" },
+              { v: 100, l: t("Owed", "Qarz"), c: "#303e44", s: "$1,000" },
+              { v: 13, l: t("Covered", "Qoplangan"), c: "#10685e", s: "−$130", off: 87 },
+              { v: 87, l: t("Gap", "Farq"), c: "#a02a43", s: "$870" },
             ].map((b, i) => (
               <div key={b.l} className="flex flex-1 flex-col items-center gap-1.5">
                 <span className="lx-mono text-[10px] text-[var(--lx-mute)]">{b.s}</span>
@@ -80,7 +80,7 @@ export function Pillars() {
 
         {/* SIMULATION */}
         <motion.article {...reveal} transition={{ duration: 0.8, delay: 0.24 }} className="lx-glass relative overflow-hidden rounded-3xl p-6">
-          <Tag icon={ChartNoAxesCombined} label={t("Simulation", "Simulyatsiya")} hue="#ff6b35" />
+          <Tag icon={ChartNoAxesCombined} label={t("Simulation", "Simulyatsiya")} hue="#87dac6" />
           <h3 className="lx-display mt-5 text-2xl font-medium">{t("Lives the deal 12,000 times", "Bitimni 12 000 marta yashaydi")}</h3>
           <p className="mt-2 text-sm leading-relaxed text-[var(--lx-mute)]">
             {t(
@@ -88,7 +88,7 @@ export function Pillars() {
               "Monte-Karlo usulida 1 000 yillik oylar sinaladi: 2025-yilgi haqiqiy bulut uzilishlari va 18 yillik ECB valyuta kurslari asosida.",
             )}
           </p>
-          <div className="mt-6 grid h-[132px] grid-cols-[repeat(24,1fr)] items-end gap-[3px] rounded-2xl bg-black/40 p-4">
+          <div className="mt-6 grid h-[132px] grid-cols-[repeat(24,1fr)] items-end gap-[3px] rounded-2xl bg-[#f4f0de] p-4">
             {Array.from({ length: 24 }, (_, i) => {
               const h = Math.round(100 * Math.exp(-((i - 6) ** 2) / 18) + 8 * Math.exp(-((i - 17) ** 2) / 6))
               return (
@@ -99,7 +99,7 @@ export function Pillars() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.7, delay: 0.4 + i * 0.03 }}
                   className="rounded-sm"
-                  style={{ background: i > 13 ? "#ff5a5f" : "linear-gradient(#ff9b70,#ff6b35)" }}
+                  style={{ background: i > 13 ? "#a02a43" : "linear-gradient(#ffe676,#ffd21c)" }}
                 />
               )
             })}
@@ -122,7 +122,7 @@ function Tag({ icon: Icon, label, hue }: { icon: LucideIcon; label: string; hue:
 function Mark({ children, c, delay }: { children: React.ReactNode; c: string; delay: number }) {
   return (
     <motion.span
-      initial={{ backgroundColor: "rgba(0,0,0,0)", color: "#9a978f" }}
+      initial={{ backgroundColor: "rgba(0,0,0,0)", color: "#46534f" }}
       whileInView={{ backgroundColor: c + "33", color: c }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: delay + 0.4 }}

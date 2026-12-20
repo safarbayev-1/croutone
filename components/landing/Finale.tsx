@@ -33,7 +33,7 @@ export function Evidence() {
   ]
   return (
     <section className="relative mx-auto max-w-6xl px-6 py-24">
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-slate-800/15 bg-slate-800/10 md:grid-cols-4">
         {items.map((x, i) => (
           <motion.div
             key={x.en}
@@ -65,8 +65,8 @@ export function FinalCta() {
   return (
     <section className="relative overflow-hidden px-6 pb-16 pt-40">
       {/* the horizon again, from the other side: the planet rises behind the button */}
-      <div className="pointer-events-none absolute -bottom-[62vw] left-1/2 size-[110vw] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_0%,#ff8a5c_0%,#c4471d_18%,#5a1806_42%,transparent_62%)] opacity-70 blur-[2px]" />
-      <div className="pointer-events-none absolute -bottom-[64vw] left-1/2 size-[112vw] -translate-x-1/2 rounded-full shadow-[0_-30px_120px_20px_rgba(255,107,53,.35)]" />
+      <div className="pointer-events-none absolute -bottom-[62vw] left-1/2 size-[110vw] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_0%,#ffda22_0%,#ffe877_18%,#fff4bc_42%,transparent_62%)] opacity-70 blur-[2px]" />
+      <div className="pointer-events-none absolute -bottom-[64vw] left-1/2 size-[112vw] -translate-x-1/2 rounded-full shadow-[0_-30px_120px_20px_rgba(225,184,0,.35)]" />
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -92,12 +92,12 @@ export function FinalCta() {
           </a>
         </div>
       </motion.div>
-      <footer className="relative z-10 mx-auto mt-40 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[var(--lx-mute)]">
+      <footer className="relative z-10 mx-auto mt-40 flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-slate-800/15 pt-6 text-xs text-[var(--lx-mute)]">
         <span>© 2026 Croutone · {t("Hackathon prototype", "Xakaton prototipi")}</span>
         <div className="flex gap-5">
-          <a className="hover:text-white" href={"/planner.html?lang="+lang}>{t("Backup planner", "Zaxira rejasi")}</a>
-          <a className="hover:text-white" href={"/risk.html?lang="+lang}>{t("Contract risk", "Shartnoma xavfi")}</a>
-          <a className="hover:text-white" href="https://github.com/safarbayev-1/croutone" rel="noreferrer">GitHub ↗</a>
+          <a className="hover:text-[#735600]" href={"/planner.html?lang="+lang}>{t("Backup planner", "Zaxira rejasi")}</a>
+          <a className="hover:text-[#735600]" href={"/risk.html?lang="+lang}>{t("Contract risk", "Shartnoma xavfi")}</a>
+          <a className="hover:text-[#735600]" href="https://github.com/safarbayev-1/croutone" rel="noreferrer">GitHub ↗</a>
         </div>
       </footer>
     </section>

@@ -61,9 +61,9 @@ export function LiveEngine() {
           </p>
           <div className="mt-8 grid grid-cols-2 gap-3">
             <Stat label={t("Months on target", "Maqsadga yetgan oylar")} value={res ? `${(pass * 100 * fill).toFixed(1)}%` : "—"} />
-            <Stat label={t("Suggested SLA", "Tavsiya etilgan SLA")} value={res ? `${res.offer.toFixed(2)}%` : "—"} hue="#5ee6ff" />
-            <Stat label={t("Avg uncovered credit", "O‘rtacha qoplanmagan summa")} value={res ? fmtMoney(res.mean * fill, 2) : "—"} hue="#ff5a5f" />
-            <Stat label={t("Engine time", "Hisoblash vaqti")} value={res ? `${Math.max(1, Math.round(ms))} ms` : "—"} hue="#ffca13" />
+            <Stat label={t("Suggested SLA", "Tavsiya etilgan SLA")} value={res ? `${res.offer.toFixed(2)}%` : "—"} hue="#10685e" />
+            <Stat label={t("Avg uncovered credit", "O‘rtacha qoplanmagan summa")} value={res ? fmtMoney(res.mean * fill, 2) : "—"} hue="#a02a43" />
+            <Stat label={t("Engine time", "Hisoblash vaqti")} value={res ? `${Math.max(1, Math.round(ms))} ms` : "—"} hue="#725900" />
           </div>
         </motion.div>
 
@@ -81,15 +81,15 @@ export function LiveEngine() {
                   className="flex-1 rounded-t-[3px]"
                   style={{
                     height: `${Math.max(res ? 1 : 0, (b / top) * 100 * Math.min(1, Math.max(0, fill * 1.6 - i / BINS)))}%`,
-                    background: late ? "linear-gradient(#ff7a7e,#e5484d)" : "linear-gradient(#9cf0ff,#3db7d4)",
+                    background: late ? "linear-gradient(#df8490,#ac3853)" : "linear-gradient(#6bbfb0,#137c73)",
                     boxShadow: late ? "0 0 12px rgba(229,72,77,.35)" : "0 0 12px rgba(94,230,255,.25)",
                   }}
                 />
               )
             })}
             {res && (
-              <div className="absolute inset-y-0 border-l border-dashed border-white/50" style={{ left: `${(allowBin / BINS) * 100}%` }}>
-                <span className="lx-mono absolute -top-1 left-2 whitespace-nowrap text-[10px] text-white/80">
+              <div className="absolute inset-y-0 border-l border-dashed border-slate-800/60" style={{ left: `${(allowBin / BINS) * 100}%` }}>
+                <span className="lx-mono absolute -top-1 left-2 whitespace-nowrap text-[10px] text-[#222d33] bg-[#fffbee]">
                   {t("99.9% limit", "99,9% chegara")} · {Math.round(allow / 60)} min
                 </span>
               </div>
@@ -100,8 +100,8 @@ export function LiveEngine() {
             <span>{Math.round(max / 60)} min</span>
           </div>
           <div className="mt-4 flex gap-4 text-[11px] text-[var(--lx-mute)]">
-            <span className="flex items-center gap-1.5"><i className="size-2 rounded-sm bg-[#3db7d4]" />{t("Promise kept", "Va’da bajarildi")}</span>
-            <span className="flex items-center gap-1.5"><i className="size-2 rounded-sm bg-[#e5484d]" />{t("Credit owed to the bank", "Bankka kompensatsiya")}</span>
+            <span className="flex items-center gap-1.5"><i className="size-2 rounded-sm bg-[#137c73]" />{t("Promise kept", "Va’da bajarildi")}</span>
+            <span className="flex items-center gap-1.5"><i className="size-2 rounded-sm bg-[#ac3853]" />{t("Credit owed to the bank", "Bankka kompensatsiya")}</span>
           </div>
         </div>
       </div>
@@ -109,7 +109,7 @@ export function LiveEngine() {
   )
 }
 
-function Stat({ label, value, hue = "#f4f1ec" }: { label: string; value: string; hue?: string }) {
+function Stat({ label, value, hue = "#222d33" }: { label: string; value: string; hue?: string }) {
   return (
     <div className="lx-glass rounded-2xl p-4">
       <div className="lx-display text-2xl font-medium tabular-nums" style={{ color: hue }}>{value}</div>
