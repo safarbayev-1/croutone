@@ -18,7 +18,7 @@
 <path fill="#171619" transform="matrix(1 -1.1 -.016 1 218 181)" d="M-29 -47H-15V13C-15 27 -10 33 0 33S15 27 15 13V-47H29V13C29 38 18 52 0 52S-29 38 -29 13Z"/>
 </svg>Croutone</a><div class="line"><label class="lang"><span>Language / Til</span> <select id="language" aria-label="Language / Til"><option value="en" lang="en">English</option><option value="uz" lang="uz">O‘zbekcha</option></select></label></div></header></nav>
 <main><h1>Backup planner</h1><p>Find the lowest first-year cost within a bank’s monthly budget and downtime allowance.</p>
-<section class="picker"><label>Jury scenario <select id="preset"><option>Original pitch · hypothetical</option></select></label>
+<details id="riskPanel" style="margin:16px 0"><summary id="riskLabel" style="cursor:pointer;background:#ffda25;padding:14px;border-radius:12px;font-weight:bold">Contract risk simulator</summary><iframe title="Contract risk / Shartnoma xavfi" id="riskFrame" style="width:100%;border:0;height:78vh"></iframe></details><section class="picker"><label>Jury scenario <select id="preset"><option>Original pitch · hypothetical</option></select></label>
 <p id="scope"></p>
 <details id="evidence" hidden><summary>Published rates &amp; workload assumptions</summary>
 <p><a href="https://cloud.google.com/storage/pricing" target="_blank" rel="noreferrer">Google Cloud Storage pricing ↗</a> · Iowa (us-central1) · checked 19 Dec 2026 UTC. Single region, flat namespace, USD list rates.</p>
@@ -64,4 +64,4 @@
 </main><script src="model.js"></script>
 <script src="language.js"></script>
 <script src="review.js"></script>
-<script src="app.js"></script></html>
+<script src="app.js"></script><script src="panel.js"></script></html>
