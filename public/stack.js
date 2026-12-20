@@ -41,9 +41,9 @@ const dealFields=[
 function fields(list,i){
  const obj=i===-1?cfg:cfg.services[i]
  return list.map(([key,en,uz,max,step])=>{
-  const title=key==='units'?t(...units[i])+t(' / month',' / oy'):t(en,uz)
+  const title=obj.bundle&&key==='units'?t('Packages / month','Oylik paketlar'):obj.bundle&&key==='rate'?t('USD / package','Paket narxi ($)'):key==='units'?t(...units[i])+t(' / month',' / oy'):t(en,uz)
   const attrs=['shared','standby'].includes(key)?'type="checkbox" '+(obj[key]?'checked':''):
-   'type="number" required min="'+(key==='tariff'?-100:['sla','target'].includes(key)?0.001:0)+'" max="'+max+'" step="'+step+'" value="'+obj[key]+'"'
+   'type="number" required min="'+(key==='tariff'?-100:['sla','target'].includes(key)?0.001:0)+'" max="'+(obj.bundle&&key==='rate'?10000000:max)+'" step="'+step+'" value="'+obj[key]+'"'
   return '<label>'+title+'<input data-index="'+i+'" data-key="'+key+'" id="p'+i+key+'" '+attrs+'></label>'
  }).join('')
 }
@@ -51,10 +51,10 @@ function labels(){
  document.documentElement.lang=lang.value
  document.title='Croutone · '+t('Deal simulator','Bitim simulyatori')
  $('home').href='index.html?lang='+lang.value
- $('planner').href='planner.html?lang='+lang.value
+
  $('presets').innerHTML=[t('Original deal','Asl bitim'),t('AI SLA 99.8 → 99.5%','AI SLA 99.8 → 99.5%'),t('Multiple changes','Bir nechta o‘zgarish'),t('Separate regions','Alohida hududlar')].map((s,i)=>'<button data-case="'+i+'" aria-pressed="'+(chosen===i)+'">'+s+'</button>').join('')
  const opened=[...$('services').children].map(x=>x.open)
- $('services').innerHTML=names.map((name,i)=>'<details '+((opened[i]??i===0)?'open':'')+'><summary>0'+(i+1)+' · '+t(...name)+'<em id="summary'+i+'"></em></summary><div class="fields">'+fields(providerFields(i),i)+'</div></details>').join('')
+ $('services').innerHTML=names.map((name,i)=>'<details '+((opened[i]??false)?'open':'')+'><summary>0'+(i+1)+' · '+t(...name)+'<em id="summary'+i+'"></em></summary><div class="fields">'+fields(providerFields(i),i)+'</div></details>').join('')
  refreshForecast()
  $('external').innerHTML=fields(outside,-1)
  evidence()
@@ -106,7 +106,7 @@ $('presets').onclick=e=>{
  $('status').textContent=t('Preset loaded. Run to compare.','Misol yuklandi. Solishtirish uchun sinovni boshlang.')
 }
 function start(replay,initial=false){
- if(!$('config').reportValidity())return
+ if(!$('config').checkValidity()){$('tune').open=true;$('config').reportValidity();return}
  if(!replay || seed===undefined){
   let fresh
   do{fresh=crypto.getRandomValues(new Uint32Array(1))[0]}while(fresh===seed)
@@ -189,6 +189,7 @@ function results(){
   '<table><thead><tr><th>'+t('Monthly metric','Oylik ko‘rsatkich')+'</th><th>'+t('Original','Asl')+'</th><th>'+t('Edited','Joriy')+'</th></tr></thead><tbody>'+rows.map(row=>'<tr><th scope="row">'+row[0]+'</th><td>'+row[1]+'</td><td>'+row[2]+'</td></tr>').join('')+'</tbody></table>'+
   '<h2>'+t('Supplier impact','Provayderlar ta’siri')+'</h2><table><thead><tr><th>'+t('Service','Xizmat')+'</th><th>'+t('Mean downtime','O‘rtacha uzilish')+'</th><th>'+t('SLA misses / 12,000','SLA buzilishi / 12 000')+'</th></tr></thead><tbody>'+names.map((name,i)=>'<tr><th scope="row">'+t(...name)+'</th><td>'+minutes(r.totals[i]/trials)+'</td><td>'+r.misses[i]+'</td></tr>').join('')+'</tbody></table>'+
   '<p>'+t('Historical stress test with fictional assumptions. Review with engineering and legal professionals.','Tarixiy ma’lumot va farazlar asosidagi sinov. Muhandis va yurist bilan tekshiring.')+'</p><button id="csv">'+t('Download all 12,000 months · CSV','12 000 oyni yuklash · CSV')+'</button>'
+ presentDraft(r)
  if($('testOffer'))$('testOffer').onclick=()=>{
   const target=$('p-1target')
   target.value=r.offer
@@ -261,7 +262,7 @@ function refreshForecast(){
  $('companyMode').onclick=()=>{historyMode='company';refreshForecast()}
  $('publicMode').onclick=()=>{historyMode='public';refreshForecast()}
  if(!local){
-  $('forecasts').querySelector('a').onclick=()=>{$('sources').open=true}
+  $('forecasts').querySelector('a').onclick=()=>{$('tune').open=true;$('sources').open=true}
   return
  }
  $('forecastRows').onclick=e=>{
@@ -280,10 +281,5 @@ function refreshForecast(){
   })
   start(false)
  }
-}
-$('enter').onclick=()=>{
- $('lab').hidden=false
- $('forecastTitle').focus({preventScroll:true})
- $('lab').scrollIntoView()
 }
 labels()

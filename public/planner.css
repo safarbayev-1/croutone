@@ -153,3 +153,6 @@ html[lang=en] .pages [lang=uz],html[lang=uz] .pages [lang=en]{display:none}
 #assistantBox a{color:inherit;font-weight:700}
 #assistantBox textarea{min-height:64px}
 #answer{color:inherit;background:#ffda36;border-radius:8px;padding:13px;margin:10px 0;overflow-wrap:anywhere}
+.embedded nav,.embedded #stackLink,.embedded main>h1,.embedded main>h1+p{display:none!important}
+.embedded main{padding:0 5px}
+.embedded body{background:transparent}

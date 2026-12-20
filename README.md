@@ -4,7 +4,13 @@
 
 Croutone helps IT agencies compare backup options against a business customer's monthly budget and remaining downtime. The planner is public and available in English and Uzbek. No account or client infrastructure is needed.
 
-## Try the decision in one minute
+## Unified workspace
+
+Open /stack.html and choose Original or AI drops to 99.5%. Edit only the numbers in the five fictional clauses. Read locally, check the table, then confirm to reset the bank scenario and simulate. Open the backup tools for the earlier planner. The legacy planner link opens this section.
+
+Optional extraction requires consent and a same-origin POST to /api/extract on Vercel with the same server settings as the public Gemini explanation. Only the sample format is accepted. Both sides check every value. The local preview uses offline rules. Run node tests/extract.js for mock tests. Do not paste real contracts. The draft is a planning example for engineering and legal review.
+
+## Try the backup decision in one minute
 
 1. Start with the hypothetical bank. At 99.99% availability, a 30-day month allows 259.2 seconds of downtime. With none used, a modeled 184-second recovery leaves 75.2 seconds.
 2. The $4,600 standalone backup fits the $5,000 budget. A cheaper standby depends on the same failed service and would be unavailable for the full hour.

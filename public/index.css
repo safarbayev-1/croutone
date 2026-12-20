@@ -93,3 +93,25 @@ header{padding-inline:12px}
 .pages a[aria-current]{background:#181812;color:#ffda36}
 .pages a:hover{text-decoration:underline}
 @media(max-width:520px){.pages{padding:0 8px 12px;gap:3px}.pages a{font-size:12px;padding:8px 6px}}
+body{background:radial-gradient(ellipse 62% 64% at 92% 6%,#ffda458c,transparent),radial-gradient(ellipse 35% 52% at 8% 52%,#ffecaf99,transparent),#faf7ec;background-attachment:fixed}
+nav{background:#fffef48c;backdrop-filter:blur(18px);border-bottom:1px solid #18181221}
+.hero{min-height:62vh}
+.hero h1{letter-spacing:-.055em}
+.hero .box,.glass,.flow div,#audience ul,main details{background:#fffef6b5;backdrop-filter:blur(18px);border:1px solid #ffffffed;border-radius:22px;box-shadow:0 16px 45px #60480010,inset 0 0 0 1px #1919040b}
+.hero .box{background:linear-gradient(130deg,#ffffffca,#ffda3661);padding:32px;transform:rotate(1deg)}
+.hero .big{font-size:clamp(34px,4.5vw,62px)}
+.hero .bar:before{background:linear-gradient(90deg,#181812 88%,#594905)}
+.hero .cta{border-radius:30px}
+section{border-color:#18181220}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .hero>div:first-child,.glass,.arrive{animation:rise .72s cubic-bezier(.2,.8,.2,1) both}
+ .hero .box{animation:rise .9s .12s both}
+ .hero .bar:before{animation:grow 1.2s .4s both;transform-origin:left}
+ .brand svg{animation:welcome .8s both}
+ .cta,button{transition:transform .18s}
+ .cta:hover,button:enabled:hover{transform:translateY(-2px)}
+}
+@keyframes welcome{from{transform:translateY(-10px) rotate(-18deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes rise{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@media(max-width:600px){.hero .box{padding:18px;transform:none}}
