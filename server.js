@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const folder = path.join(__dirname, 'public')
 const files = new Set(fs.readdirSync(folder))
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' }
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.txt': 'text/plain' }
 
 http.createServer((req, res) => {
   const route = req.url.split('?')[0]
@@ -23,4 +23,4 @@ http.createServer((req, res) => {
   }
   res.writeHead(200, { 'Content-Type': types[path.extname(file)] + '; charset=utf-8', 'Cache-Control': 'no-store' })
   res.end(fs.readFileSync(path.join(folder, file)))
-}).listen(8791, '127.0.0.1', () => console.log('Croutone: http://127.0.0.1:8791/'))
+}).listen(Number(process.argv[2]) || 8791, '127.0.0.1', () => console.log('Croutone: http://127.0.0.1:'+(process.argv[2]||8791)+'/'))
